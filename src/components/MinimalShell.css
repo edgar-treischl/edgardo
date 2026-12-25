@@ -406,8 +406,8 @@
 }
 
 .shell__remotePanel {
-  margin-top: var(--shell-header-height);
-  padding: 16px;
+  padding: 0;
+  margin: 0;
 }
 
 /* Responsive Design */

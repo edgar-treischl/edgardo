@@ -9,28 +9,40 @@ type AppsPageProps = {
 
 export function AppsPage({ apps, onLoadApp }: AppsPageProps) {
   return (
-    <section className="shell__panel">
-      <div className="shell__panelHeader">
-        <h2 className="shell__panelTitle">Apps</h2>
-        <p className="shell__panelCopy">
-          Click on an app to get started!
-        </p>
+    <section className="shell__appsPanel">
+      <div className="shell__appsHeader">
+        <div className="shell__appsHeaderContent">
+          <h1 className="shell__appsTitle">Remote Apps</h1>
+          <p className="shell__appsSubtitle">
+            Explore and launch integrated applications
+          </p>
+        </div>
       </div>
 
-      <div className="shell__appGrid">
-        {apps.map(app => (
-          <AppCard
-            key={app.name}
-            type="link"
-            href={app.route}
-            title={app.displayName}
-            description={app.description}
-            previewImage={app.previewImage}
-            previewAlt={app.previewAlt}
-            onClick={() => onLoadApp(app.name)}
-          />
-        ))}
-      </div>
+      {apps.length > 0 ? (
+        <div className="shell__appsContainer">
+          <div className="shell__appGrid">
+            {apps.map(app => (
+              <AppCard
+                key={app.name}
+                type="link"
+                href={app.route}
+                title={app.displayName}
+                description={app.description}
+                previewImage={app.previewImage}
+                previewAlt={app.previewAlt}
+                onClick={() => onLoadApp(app.name)}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="shell__appsEmpty">
+          <p className="shell__appsEmptyText">
+            No apps available at the moment
+          </p>
+        </div>
+      )}
     </section>
   );
 }

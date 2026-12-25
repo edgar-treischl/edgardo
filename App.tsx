@@ -283,9 +283,6 @@ export default function App() {
         )}
         {activeApp && ActiveComponent && (
           <section className="shell__remotePanel">
-            <button type="button" onClick={() => navigateToPage('apps')}>
-              Back to Apps
-            </button>
             <ErrorBoundary
               key={activeApp.entry.name}
               fallback={error => (
