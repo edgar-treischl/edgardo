@@ -1,16 +1,20 @@
-/* Minimal Shell Styling - Inspired by Reginald Dashboard */
+/* Improved Shell Styling - Based on Reginald's ShellHeader Design */
 
 :root {
   --shell-header-height: 64px;
   --shell-color-primary: #0098d4;
   --shell-color-primary-hover: #0078a8;
+  --shell-color-highlight: #0070a0;
   --shell-color-bg-primary: #ffffff;
   --shell-color-bg-secondary: #f9fafb;
+  --shell-color-bg-tertiary: #f3f4f6;
   --shell-color-text-primary: #0f172a;
   --shell-color-text-secondary: #64748b;
+  --shell-color-text-tertiary: #94a3b8;
   --shell-color-border: rgba(148, 163, 184, 0.15);
-  --shell-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-  --shell-shadow-md: 0 4px 12px rgba(0, 152, 212, 0.1);
+  --shell-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shell-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+  --shell-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
 
 /* Wrapper */
@@ -21,23 +25,24 @@
   background: var(--shell-color-bg-secondary);
 }
 
-/* Header */
+/* Header Container */
 .shell__header {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: var(--shell-header-height);
-  background: linear-gradient(180deg, var(--shell-color-bg-primary) 0%, #f8fafb 100%);
+  background: var(--shell-color-bg-primary);
   border-bottom: 1px solid var(--shell-color-border);
   box-shadow: var(--shell-shadow-sm);
   z-index: 100;
 }
 
+/* Header Inner - Main flex container */
 .shell__header-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   width: 100%;
   height: 100%;
   padding: 0 16px;
@@ -45,8 +50,8 @@
   box-sizing: border-box;
 }
 
-/* Brand/Logo */
-.shell__brand {
+/* Brand/Logo Button */
+.shell__header-brand-button {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -60,13 +65,13 @@
   font: inherit;
 }
 
-.shell__brand:hover {
+.shell__header-brand-button:hover {
   background: rgba(148, 163, 184, 0.08);
 }
 
-.shell__brand-icon {
-  width: 36px;
-  height: 36px;
+.shell__header-brand-logo {
+  width: 40px;
+  height: 40px;
   border-radius: 8px;
   background: linear-gradient(135deg, var(--shell-color-primary), var(--shell-color-primary-hover));
   color: white;
@@ -78,29 +83,71 @@
   flex-shrink: 0;
 }
 
-.shell__brand-text {
+.shell__header-brand-text {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--shell-color-text-primary);
   letter-spacing: -0.5px;
+  display: inline;
 }
 
-/* Navigation */
-.shell__nav {
+/* Burger Menu Button (hidden by default) */
+.shell__header-burger-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--shell-color-text-secondary);
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.shell__header-burger-button:hover,
+.shell__header-burger-button--active {
+  background: rgba(148, 163, 184, 0.08);
+  color: var(--shell-color-primary);
+}
+
+.shell__header-burger-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Navigation Container */
+.shell__header-nav {
   flex: 0 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 0;
+  justify-content: flex-start;
   margin-left: 12px;
-  padding: 0;
-  list-style: none;
+  padding-left: 0;
+  border-left: none;
   overflow: hidden;
 }
 
-.shell__nav-item {
+.shell__header-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Navigation Tab Button */
+.shell__header-nav-tab {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   height: 40px;
   padding: 0 12px;
   background: transparent;
@@ -114,103 +161,241 @@
   white-space: nowrap;
 }
 
-.shell__nav-item:hover {
+.shell__header-nav-tab:hover {
   color: var(--shell-color-primary);
 }
 
-.shell__nav-item--active {
+.shell__header-nav-tab--active {
   color: var(--shell-color-primary);
   border-bottom-color: var(--shell-color-primary);
   font-weight: 600;
 }
 
-/* User Section */
-.shell__user-section {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: auto;
+.shell__header-nav-icon {
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
-.shell__user-menu {
+/* Right Actions Area */
+.shell__header-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: 12px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  margin-left: auto;
+  padding-right: 0;
+  width: auto;
+  flex-shrink: 0;
 }
 
-.shell__user-menu:hover {
-  background: rgba(148, 163, 184, 0.08);
+/* User Menu Container */
+.shell__header-user-menu {
+  position: relative;
 }
 
-.shell__user-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--shell-color-primary);
-  color: white;
+/* User Menu Button (Avatar) */
+.shell__header-user-menu-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 600;
-  font-size: 0.875rem;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: var(--shell-color-primary);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  color: white;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   flex-shrink: 0;
-}
-
-.shell__user-dropdown-trigger {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.shell__user-name {
-  font-size: 0.875rem;
   font-weight: 600;
-  color: var(--shell-color-text-primary);
-  line-height: 1.2;
+  font-size: 0.875rem;
 }
 
-.shell__user-role {
-  font-size: 0.75rem;
-  color: var(--shell-color-text-secondary);
-  line-height: 1.2;
+.shell__header-user-menu-button:hover {
+  background: var(--shell-color-highlight);
+  box-shadow: 0 4px 12px rgba(0, 152, 212, 0.25);
+}
+
+.shell__header-user-menu-button--active {
+  background: var(--shell-color-highlight);
+  box-shadow: 0 4px 12px rgba(0, 152, 212, 0.25);
 }
 
 /* Logout Button */
-.shell__logout-btn {
-  width: 40px;
-  height: 40px;
+.shell__header-logout-btn {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   background: transparent;
   border: 1px solid var(--shell-color-border);
   border-radius: 8px;
   cursor: pointer;
   color: var(--shell-color-text-secondary);
-  font-size: 1.25rem;
   transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
   flex-shrink: 0;
 }
 
-.shell__logout-btn:hover {
+.shell__header-logout-btn:hover {
   background: rgba(148, 163, 184, 0.08);
   color: var(--shell-color-primary);
   border-color: var(--shell-color-primary);
 }
 
-/* Main Area */
-.shell__main-area {
-  display: flex;
-  flex: 1;
-  margin-top: var(--shell-header-height);
+.shell__header-logout-btn svg {
+  width: 20px;
+  height: 20px;
 }
 
-/* Content Area - Full Width */
+/* Mobile Navigation Overlay */
+.shell__header-mobile-nav-overlay {
+  position: fixed;
+  inset: 0;
+  top: var(--shell-header-height);
+  background: rgba(15, 23, 42, 0.35);
+  z-index: 90;
+}
+
+/* Mobile Navigation Drawer */
+.shell__header-mobile-nav {
+  position: fixed;
+  top: var(--shell-header-height);
+  left: 0;
+  right: 0;
+  background: var(--shell-color-bg-primary);
+  border-bottom: 1px solid var(--shell-color-border);
+  box-shadow: var(--shell-shadow-lg);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+}
+
+.shell__header-mobile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--shell-color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+  transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shell__header-mobile-nav-item:hover {
+  background: rgba(0, 152, 212, 0.08);
+  color: var(--shell-color-primary);
+}
+
+.shell__header-mobile-nav-item--active {
+  background: rgba(0, 152, 212, 0.12);
+  color: var(--shell-color-primary);
+  font-weight: 600;
+}
+
+.shell__header-mobile-nav-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Hidden Measurer - Detects exact width when content stops fitting
+   Used to trigger compact mode adaptively */
+.shell__header-measurer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.shell__header-measurer,
+.shell__header-measurer * {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.shell__header-measurer .shell__header-nav {
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+/* Prevent nav/logout button text wrapping */
+.shell__header-nav-tab,
+.shell__header-logout-btn {
+  white-space: nowrap;
+}
+
+/* Compact Mode - Applied via JS when content doesn't fit */
+.shell__header--compact {
+  --shell-header-height: 56px;
+}
+
+.shell__header--compact .shell__header-inner {
+  padding: 0 12px;
+  gap: 8px;
+}
+
+.shell__header--compact .shell__header-brand-button {
+  padding: 6px 8px;
+}
+
+.shell__header--compact .shell__header-brand-logo {
+  width: 32px;
+  height: 32px;
+  font-size: 0.9rem;
+}
+
+.shell__header--compact .shell__header-brand-text {
+  font-size: 1rem;
+}
+
+/* Show burger button, hide inline nav */
+.shell__header--compact .shell__header-burger-button {
+  display: flex;
+}
+
+.shell__header--compact .shell__header-nav {
+  display: none;
+}
+
+.shell__header--compact .shell__header-logout-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  flex-shrink: 0;
+}
+
+.shell__header--compact .shell__header-logout-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.shell__header--compact .shell__header-user-menu-button {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+/* Main Content Area */
 .shell__content-area {
   flex: 1;
   overflow-y: auto;
@@ -220,7 +405,12 @@
   margin-top: var(--shell-header-height);
 }
 
-/* Responsive */
+.shell__remotePanel {
+  margin-top: var(--shell-header-height);
+  padding: 16px;
+}
+
+/* Responsive Design */
 @media (max-width: 768px) {
   :root {
     --shell-header-height: 56px;
@@ -231,42 +421,38 @@
     gap: 8px;
   }
 
-  .shell__brand {
+  .shell__header-brand-button {
     padding: 6px 8px;
   }
 
-  .shell__brand-icon {
-    width: 28px;
-    height: 28px;
+  .shell__header-brand-logo {
+    width: 32px;
+    height: 32px;
     font-size: 0.9rem;
   }
 
-  .shell__brand-text {
+  .shell__header-brand-text {
     font-size: 1rem;
   }
 
-  .shell__nav-item {
+  .shell__header-nav-tab {
     padding: 0 10px;
     font-size: 0.8rem;
   }
 
-  .shell__user-dropdown-trigger {
-    display: none;
-  }
-
-  .shell__user-avatar {
+  .shell__header-user-menu-button {
     width: 36px;
     height: 36px;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
-  .shell__nav {
+  .shell__header-nav {
     display: none;
   }
 
-  .shell__logout-btn {
+  .shell__header-logout-btn {
     display: none;
   }
 }
