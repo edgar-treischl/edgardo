@@ -44,9 +44,6 @@ jobs:
 
   deploy:
     needs: test
-    if: |
-      github.event_name == 'workflow_dispatch' ||
-      contains(github.event.head_commit.message, 'build')
     runs-on: ubuntu-latest
 
     environment:
