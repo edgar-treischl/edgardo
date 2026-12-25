@@ -8,6 +8,7 @@ import Books from './src/pages/Books';
 import { AppsPage } from './src/pages/AppsPage';
 import { appRegistry } from './src/platform/appRegistry';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
+import BlocksSpinner from './src/components/BlockSpinner';
 import { AboutIcon, AppsIcon, BooksIcon } from './src/assets';
 
 const COMPACT_HYSTERESIS_PX = 24;
@@ -292,7 +293,7 @@ export default function App() {
                 </div>
               )}
             >
-              <Suspense fallback={<p role="status">Loading {activeApp.entry.displayName}...</p>}>
+              <Suspense fallback={<BlocksSpinner />}>
                 <ActiveComponent />
               </Suspense>
             </ErrorBoundary>

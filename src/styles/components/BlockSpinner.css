@@ -1,0 +1,79 @@
+.blocks-spinner {
+  width: var(--size);
+  height: var(--size);
+  color: var(--color);
+  animation: spinner-rotate 8s linear infinite;
+}
+
+.blocks-spinner__block {
+  fill: currentColor;
+  opacity: 0.4;
+  transform-origin: 12px 12px;
+}
+
+.blocks-spinner__block--1 {
+  animation: blocks-pulse-1 2s ease-in-out infinite;
+}
+
+.blocks-spinner__block--2 {
+  animation: blocks-pulse-2 2s ease-in-out infinite;
+}
+
+.blocks-spinner__block--3 {
+  animation: blocks-pulse-3 2s ease-in-out infinite;
+}
+
+.blocks-spinner__block--4 {
+  animation: blocks-pulse-4 2s ease-in-out infinite;
+}
+
+@keyframes blocks-pulse-1 {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes blocks-pulse-2 {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes blocks-pulse-3 {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes blocks-pulse-4 {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  75% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes spinner-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
