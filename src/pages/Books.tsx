@@ -1,4 +1,5 @@
 import BookPreview from '../components/BookPreview';
+import { PRACTICE_R_COVER, WIRKUNGSEVALUATION_COVER } from '../assets';
 import './Books.css';
 
 interface Book {
@@ -15,17 +16,17 @@ interface Book {
 
 const books: Book[] = [
   {
-    title: "First Book",
-    cover: "/images/book-1.jpg",
+    title: "Practice R",
+    cover: PRACTICE_R_COVER,
     summary: "Description of your first book.",
     publisher: "Publisher",
     year: "2024",
-    genre: "Fiction",
+    genre: "Programming",
     purchaseUrl: "https://example.com/book-1"
   },
   {
     title: "Second Book",
-    cover: "/images/book-2.jpg",
+    cover: WIRKUNGSEVALUATION_COVER,
     summary: "Description of your second book.",
     publisher: "Publisher",
     year: "2025",

@@ -22,15 +22,11 @@ export default function BookPreview({ book }: BookPreviewProps) {
 
   return (
     <article className="book-preview">
-      <div className="book-preview__cover">
-        <img src={book.cover} alt={`Cover of ${book.title}`} />
+      <div className="book-preview__cover-container">
+        <img src={book.cover} alt={`Cover of ${book.title}`} className="book-preview__cover" />
       </div>
 
       <div className="book-preview__content">
-        <span className="book-preview__label">
-          PUBLISHED WORK
-        </span>
-
         <h2 className="book-preview__title">{book.title}</h2>
 
         {book.subtitle && (
@@ -39,16 +35,14 @@ export default function BookPreview({ book }: BookPreviewProps) {
           </p>
         )}
 
-        <p className="book-preview__meta">
-          {[book.publisher, book.year, book.genre]
-            .filter(Boolean)
-            .join(" · ")}
-        </p>
-
-        <div className="book-preview__summary">
-          <h3>About</h3>
-          <p>{book.summary}</p>
+        <div className="book-preview__meta">
+          <span>{book.year}</span>
+          {book.genre && <span>{book.genre}</span>}
         </div>
+
+        <p className="book-preview__summary">
+          {book.summary}
+        </p>
 
         {book.details && (
           <div className="book-preview__details">
@@ -63,7 +57,7 @@ export default function BookPreview({ book }: BookPreviewProps) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Purchase <span aria-hidden="true">→</span>
+            Purchase
           </a>
         )}
       </div>

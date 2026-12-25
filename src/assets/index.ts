@@ -20,3 +20,7 @@ export { default as OES_PREVIEW } from './oes.png';
 export { default as BYDASH_PREVIEW } from './ByDash.png';
 export { default as RSTORIES_PREVIEW } from './rstories.png';
 
+// Book cover images
+export { default as PRACTICE_R_COVER } from './practice_r.jpeg';
+export { default as WIRKUNGSEVALUATION_COVER } from './wirkungsevaluation.png';
+
