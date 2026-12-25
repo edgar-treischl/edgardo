@@ -6,6 +6,7 @@ import Home from './src/pages/Home';
 import About from './src/pages/About';
 import Books from './src/pages/Books';
 import { AppsPage } from './src/pages/AppsPage';
+import { AppErrorPage } from './src/pages/AppErrorPage';
 import { appRegistry } from './src/platform/appRegistry';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
 import BlocksSpinner from './src/components/BlockSpinner';
@@ -35,6 +36,7 @@ export default function App() {
 
   const [currentPage, setCurrentPage] = useState<CurrentPage>('home');
   const [activeApp, setActiveApp] = useState<(typeof federatedApps)[number] | null>(null);
+  const [appError, setAppError] = useState<{ app: (typeof federatedApps)[number]; error: Error } | null>(null);
   const [isCompact, setIsCompact] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const isCompactRef = useRef(false);
@@ -44,6 +46,7 @@ export default function App() {
 
   const navigateToPage = (page: CurrentPage) => {
     setActiveApp(null);
+    setAppError(null);
     setCurrentPage(page);
     setIsMobileNavOpen(false);
   };
@@ -57,7 +60,20 @@ export default function App() {
     if (!app) {
       throw new Error(`Unknown app: ${appName}`);
     }
+    setAppError(null);
     setActiveApp(app);
+  };
+
+  const handleAppError = (error: Error, app: (typeof federatedApps)[number]) => {
+    setActiveApp(null);
+    setAppError({ app, error });
+  };
+
+  const handleRetryApp = () => {
+    if (appError?.app) {
+      setAppError(null);
+      setActiveApp(appError.app);
+    }
   };
 
   // Adaptive layout: switch to burger menu when content doesn't fit
@@ -109,8 +125,6 @@ export default function App() {
       resizeObserver.disconnect();
     };
   }, []);
-
-  const ActiveComponent = activeApp?.Component;
 
   return (
     <div className="shell__wrapper">
@@ -279,22 +293,32 @@ export default function App() {
         {currentPage === 'home' && <Home onNavigate={navigateToPage} />}
         {currentPage === 'about' && <About />}
         {currentPage === 'books' && <Books />}
-        {currentPage === 'apps' && !activeApp && (
+        {currentPage === 'apps' && !activeApp && !appError && (
           <AppsPage apps={appRegistry} onLoadApp={handleLoadApp} />
         )}
-        {activeApp && ActiveComponent && (
+        {appError && (
+          <section className="shell__remotePanel">
+            <AppErrorPage
+              appName={appError.app.entry.name}
+              displayName={appError.app.entry.displayName}
+              error={appError.error.message}
+              version={appError.app.entry.version}
+              email={appError.app.entry.email}
+              onRetry={handleRetryApp}
+            />
+          </section>
+        )}
+        {activeApp && !appError && (
           <section className="shell__remotePanel">
             <ErrorBoundary
               key={activeApp.entry.name}
-              fallback={error => (
-                <div role="alert">
-                  <h2>Unable to load {activeApp.entry.displayName}</h2>
-                  <p>{error.message}</p>
-                </div>
-              )}
+              fallback={error => {
+                handleAppError(error, activeApp);
+                return null;
+              }}
             >
               <Suspense fallback={<BlocksSpinner />}>
-                <ActiveComponent />
+                <activeApp.Component />
               </Suspense>
             </ErrorBoundary>
           </section>

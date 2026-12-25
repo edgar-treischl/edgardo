@@ -1,0 +1,401 @@
+/* ============================================================================
+   App Error Page - Graceful Error Handling UI
+   Styled to match the app's design system using design tokens
+   ============================================================================ */
+
+.app-error-page {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neutral background - no color */
+.app-error-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffff;
+  z-index: 0;
+}
+
+.app-error-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm);
+}
+
+.app-error-container {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-section);
+  align-items: center;
+  background: #ffffff;
+  border-radius: 0;
+  padding: var(--space-section);
+  box-shadow: none;
+  border: none;
+  width: 100%;
+  max-width: 1200px;
+  min-height: calc(100vh - 64px);
+  position: relative;
+}
+
+/* ============================================================================
+   Illustration Section
+   ============================================================================ */
+
+.app-error-illustration {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-error-illustration-img {
+  max-width: 55%;
+  height: auto;
+  opacity: 0.85;
+  transition: opacity var(--transition-base);
+}
+
+.app-error-page:hover .app-error-illustration-img {
+  opacity: 1;
+}
+
+/* Error icon badge overlayed on illustration */
+.app-error-icon-badge {
+  position: absolute;
+  bottom: -12px;
+  right: -12px;
+  font-size: 3rem;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary);
+  border: 3px solid #ffffff;
+  border-radius: var(--radius-full);
+  box-shadow: none;
+}
+
+/* ============================================================================
+   Content Section
+   ============================================================================ */
+
+.app-error-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.app-error-title {
+  margin: 0;
+  font-family: var(--font-highlight);
+  font-size: clamp(1.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.11;
+  letter-spacing: -0.01em;
+}
+
+.app-error-app-name {
+  color: #dc2626;
+  font-weight: 800;
+}
+
+/* Error message box - Warning highlight */
+.app-error-message-box {
+  border-left: 6px solid #dc2626;
+  border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-xl);
+}
+
+.app-error-message {
+  margin: 0 0 var(--space-md) 0;
+  font-family: var(--font-system);
+  font-size: var(--fs-base);
+  color: #dc2626;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.app-error-metadata {
+  margin: 0;
+  font-family: var(--font-system);
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+/* Suggestions section */
+.app-error-suggestions {
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg) var(--space-xl);
+  border: var(--border-soft);
+}
+
+.app-error-suggestions-title {
+  margin: 0 0 var(--space-md) 0;
+  font-family: var(--font-system);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.app-error-suggestions-list {
+  margin: 0;
+  padding-left: var(--space-xl);
+  list-style: none;
+}
+
+.app-error-suggestions-list li {
+  position: relative;
+  margin-bottom: var(--space-sm);
+  font-family: var(--font-system);
+  font-size: var(--fs-sm);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  padding-left: var(--space-lg);
+}
+
+.app-error-suggestions-list li:before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.app-error-suggestions-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================================================
+   Action Buttons
+   ============================================================================ */
+
+.app-error-actions {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.app-error-button {
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 16px;
+  font-family: var(--font-system);
+  font-size: var(--fs-sm-md-alt);
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    background 140ms ease;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.app-error-button:active {
+  transform: scale(0.98);
+}
+
+/* Primary button - Try Again */
+.app-error-button--primary {
+  background: var(--color-primary);
+  color: var(--color-text-inverted);
+  box-shadow: var(--shadow-md);
+  border: 1px solid transparent;
+}
+
+.app-error-button--primary:hover {
+  background: var(--color-primary-dark);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+.app-error-button--primary:active {
+  transform: translateY(0);
+}
+
+/* Tertiary button - Contact Support */
+.app-error-button--tertiary {
+  background: var(--color-text-primary);
+  color: var(--color-text-inverted);
+  box-shadow: var(--shadow-md);
+  border: 0;
+}
+
+.app-error-button--tertiary:hover {
+  background: var(--color-dark-bg);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* ============================================================================
+   Responsive Design
+   ============================================================================ */
+
+/* Tablet (480px to 768px) */
+@media (max-width: 768px) {
+  .app-error-wrapper {
+    padding: var(--space-lg);
+  }
+
+  .app-error-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-xxl);
+    padding: var(--space-xxxl) var(--space-xl);
+    min-height: auto;
+  }
+
+  .app-error-title {
+    font-size: var(--fs-3xl);
+  }
+
+  .app-error-actions {
+    flex-direction: row;
+    gap: var(--space-sm);
+  }
+
+  .app-error-icon-badge {
+    font-size: 2.5rem;
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Mobile (< 480px) */
+@media (max-width: 480px) {
+  .app-error-page {
+    padding: 0;
+  }
+
+  .app-error-wrapper {
+    padding: var(--space-md);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .app-error-container {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    padding: var(--space-xl) var(--space-lg);
+    border-radius: 0;
+    min-height: auto;
+  }
+
+  .app-error-title {
+    font-size: var(--fs-lg);
+    margin-bottom: var(--space-md);
+  }
+
+  .app-error-message-box {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .app-error-suggestions {
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .app-error-actions {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .app-error-button {
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--fs-xs);
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .app-error-button--tertiary {
+    padding: var(--space-md) var(--space-lg);
+    width: 100%;
+  }
+
+  .app-error-icon-badge {
+    font-size: 2rem;
+    width: 60px;
+    height: 60px;
+    bottom: -8px;
+    right: -8px;
+  }
+
+  .app-error-suggestions-list li {
+    font-size: var(--fs-xs);
+    margin-bottom: var(--space-xs);
+  }
+}
+
+/* ============================================================================
+   Dark Mode Support (Future Enhancement)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .app-error-container {
+    background: var(--color-dark-bg);
+    border-color: rgba(226, 232, 240, 0.1);
+  }
+
+  .app-error-title {
+    color: var(--color-text-inverted);
+  }
+
+  .app-error-message,
+  .app-error-suggestions-title {
+    color: var(--color-text-inverted);
+  }
+
+  .app-error-metadata,
+  .app-error-suggestions-list li {
+    color: var(--color-text-tertiary);
+  }
+}
+
+/* ============================================================================
+   Accessibility
+   ============================================================================ */
+
+.app-error-button:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.app-error-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .app-error-illustration-img,
+  .app-error-button,
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+

@@ -11,6 +11,9 @@ export { default as CIRCLE_IMAGE } from './circles.png';
 // Demo/page hero images
 export { default as GETTING_STARTED_HERO } from './hero.png';
 
+export { default as ERROR_ILLUSTRATION } from './error.svg';
+
+
 // App preview images
 export { default as EXAMPLE_PREVIEW } from './example-app.svg';
 export { default as OES_PREVIEW } from './oes.png';
