@@ -68,6 +68,8 @@ jobs:
 
       - name: Build
         run: yarn build
+        env:
+          VITE_BASE_PATH: /edgardo/
 
       - name: Prepare GitHub Pages artifact
         run: |
