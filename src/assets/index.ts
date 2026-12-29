@@ -1,18 +1,18 @@
 // Centralized asset imports
 
 // Icon components
-export { AboutIcon, AppsIcon, BooksIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, PdfIcon } from './icons';
+export { AboutIcon, AppsIcon, BooksIcon, ContactIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, PdfIcon } from './icons';
 
 // Core app assets
 export { default as AVATAR_IMAGE } from './edgar_tintin2.png';
 export { default as CIRCLE_IMAGE } from './edgar_tintin.png';
 export { default as CAPTAIN_IMAGE } from './captain_edgar.png';
+export { default as WRITER_IMAGE } from './edgar_writer.png';
 
 // Demo/page hero images
 export { default as GETTING_STARTED_HERO } from './hero.png';
 
 export { default as ERROR_ILLUSTRATION } from './error.svg';
-
 
 // App preview images
 export { default as EXAMPLE_PREVIEW } from './example-app.svg';

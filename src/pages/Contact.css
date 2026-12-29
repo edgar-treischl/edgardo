@@ -1,0 +1,189 @@
+/* ============================================================================
+   CONTACT PAGE - Full integration with app design system
+   ============================================================================ */
+
+.contact-page {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-bg-primary);
+  min-height: 100%;
+}
+
+/* ============================================================================
+   HERO SECTION - Writer imagery + contact call-to-action
+   ============================================================================ */
+
+.contact__heroSection {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 60px 48px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, #f0f9ff 100%);
+}
+
+.contact__heroContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Hero Content (Left Side) */
+.contact__heroContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--color-dark-text);
+}
+
+.contact__heroTitle {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-dark-text);
+  font-family: var(--font-highlight);
+}
+
+.contact__heroDescription {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 400px;
+}
+
+/* Hero Visual (Right Side) */
+.contact__heroVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact__writerContainer {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact__writerImage {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  max-width: 450px;
+}
+
+/* ============================================================================
+   CONTACT FORM SECTION - Main form with unified styling
+   ============================================================================ */
+
+.contact__formSection {
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  padding: 88px 48px;
+  position: relative;
+  background: var(--color-bg-primary);
+  border-top: var(--border-soft);
+}
+
+.contact__formContainer {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 64px;
+}
+
+/* Left column: a quiet letterhead, not a form label */
+.contact__formIntro {
+  padding-right: 40px;
+  border-right: var(--border-medium);
+}
+
+.contact__formTitle {
+  margin: 0 0 0.85rem 0;
+  font-size: 1.9rem;
+  font-weight: 600;
+  font-style: italic;
+  font-family: var(--font-highlight);
+  color: var(--color-text-primary);
+}
+
+.contact__formMeta {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 30ch;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+  .contact__heroContainer {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .contact__heroTitle {
+    font-size: 2.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact__heroSection {
+    padding: 40px 24px;
+  }
+
+  .contact__formSection {
+    padding: 56px 24px;
+  }
+
+  .contact__heroContainer {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact__heroTitle {
+    font-size: 2.25rem;
+  }
+
+  .contact__heroDescription {
+    font-size: 1rem;
+  }
+
+  .contact__writerImage {
+    max-width: 350px;
+  }
+
+  .contact__formContainer {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .contact__formIntro {
+    padding-right: 0;
+    padding-bottom: 28px;
+    border-right: none;
+    border-bottom: var(--border-medium);
+  }
+
+  .contact__formMeta {
+    max-width: none;
+  }
+}

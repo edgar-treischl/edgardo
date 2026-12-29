@@ -3,6 +3,7 @@ import './src/components/MinimalShell.css';
 import Home from './src/pages/Home';
 import About from './src/pages/About';
 import Books from './src/pages/Books';
+import Contact from './src/pages/Contact';
 import PracticeRPage from './src/pages/PracticeRPage';
 import { AppsPage } from './src/pages/AppsPage';
 import { AppErrorPage } from './src/pages/AppErrorPage';
@@ -13,7 +14,7 @@ import { NavBar } from './src/components/NavBar';
 
 const COMPACT_HYSTERESIS_PX = 24;
 
-type CurrentPage = 'home' | 'about' | 'apps' | 'books' | 'practice-r';
+type CurrentPage = 'home' | 'about' | 'contact' | 'apps' | 'books' | 'practice-r';
 
 const federatedApps = appRegistry.map(entry => ({
   entry,
@@ -125,6 +126,7 @@ export default function App() {
       <main className="shell__content-area">
         {currentPage === 'home' && <Home onNavigate={navigateToPage} />}
         {currentPage === 'about' && <About />}
+        {currentPage === 'contact' && <Contact />}
         {currentPage === 'books' && <Books onViewBook={navigateToPage} />}
         {currentPage === 'practice-r' && <PracticeRPage />}
         {currentPage === 'apps' && !activeApp && !appError && (
