@@ -1,4 +1,5 @@
 import BookPreview from '../components/BookPreview';
+import PageHeader from '../components/PageHeader';
 import { PRACTICE_R_COVER, WIRKUNGSEVALUATION_COVER } from '../assets';
 import './Books.css';
 
@@ -51,10 +52,10 @@ export default function Books({ onViewBook }: BooksProps) {
   return (
     <div className="shell__panel books-panel">
       <section className="books__section">
-        <div className="books__header">
-          <h1 className="books__title">Published Books</h1>
-          <p className="books__subtitle">Discover published works and research contributions.</p>
-        </div>
+        <PageHeader 
+          title="Published Books" 
+          subtitle="Discover published works and research contributions."
+        />
 
         <div className="books__grid">
           {books.map((book, index) => (

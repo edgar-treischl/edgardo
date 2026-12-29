@@ -1,5 +1,7 @@
 import type { AppRegistryEntry } from '../platform/appRegistry';
+import PageHeader from '../components/PageHeader';
 import { AppCard } from '../components/AppCard';
+import '../components/PageHeader.css';
 import '../styles/components/ShellHome.css';
 
 type AppsPageProps = {
@@ -10,17 +12,13 @@ type AppsPageProps = {
 export function AppsPage({ apps, onLoadApp }: AppsPageProps) {
   return (
     <section className="shell__appsPanel">
-      <div className="shell__appsHeader">
-        <div className="shell__appsHeaderContent">
-          <h1 className="shell__appsTitle">Remote Apps</h1>
-          <p className="shell__appsSubtitle">
-            Explore and launch integrated applications
-          </p>
-        </div>
-      </div>
+      <section className="books__section">
+        <PageHeader 
+          title="Remote Apps" 
+          subtitle="Explore and launch integrated applications"
+        />
 
-      {apps.length > 0 ? (
-        <div className="shell__appsContainer">
+        {apps.length > 0 ? (
           <div className="shell__appGrid">
             {apps.map(app => (
               <AppCard
@@ -35,14 +33,14 @@ export function AppsPage({ apps, onLoadApp }: AppsPageProps) {
               />
             ))}
           </div>
-        </div>
-      ) : (
-        <div className="shell__appsEmpty">
-          <p className="shell__appsEmptyText">
-            No apps available at the moment
-          </p>
-        </div>
-      )}
+        ) : (
+          <div className="shell__appsEmpty">
+            <p className="shell__appsEmptyText">
+              No apps available at the moment
+            </p>
+          </div>
+        )}
+      </section>
     </section>
   );
 }
