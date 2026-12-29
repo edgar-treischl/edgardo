@@ -145,12 +145,7 @@
   font-size: var(--fs-lg);
 }
 
-.practice-r__price {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  letter-spacing: -0.3px;
-}
+
 
 .practice-r__quick-info {
   display: flex;
@@ -468,9 +463,6 @@
     align-items: flex-start;
   }
 
-  .practice-r__price {
-    font-size: 1.5rem;
-  }
 
   .practice-r__quick-info {
     gap: var(--space-sm);

@@ -60,7 +60,6 @@ The book is designed as an interactive textbook with hands-on examples and pract
     ],
 
     purchaseUrl: 'https://www.amazon.de/Practice-R-interactive-textbook-English-ebook/dp/B0BZMHXC1Z/ref=sr_1_1?__mk_de_DE=ÅMÅŽÕÑ&crid=FPEY7A50BRDI&dib=eyJ2IjoiMSJ9.Xo5dusO-Fu_bjSWvR3jMJbo42cdWy4QhkRa3YOdLofs.z4aNrSim3e1fIvhL2YjwraLdItDbDeYS1X5hMjaouZQ&dib_tag=se&keywords=Practice%2BR%2BTreischl&qid=1798547640&sprefix=practice%2Br%2Btreischl%2Caps%2C151&sr=8-1&th=1',
-    price: '€24.99'
   };
 
   return (
@@ -90,9 +89,8 @@ The book is designed as an interactive textbook with hands-on examples and pract
                 rel="noopener noreferrer"
                 className="practice-r__purchase-btn"
               >
-                Purchase on Amazon
+                Purchase
               </a>
-              <div className="practice-r__price">{bookData.price}</div>
             </div>
 
             <div className="practice-r__quick-info">
@@ -140,7 +138,7 @@ The book is designed as an interactive textbook with hands-on examples and pract
 
       {/* QUOTES SECTION */}
       <section className="practice-r__section practice-r__quotes-section">
-        <h2 className="practice-r__section-title">Highlighted Passages</h2>
+        <h2 className="practice-r__section-title">From the Book</h2>
         
         <div className="practice-r__quotes-container">
           <div className="practice-r__quote-display">
