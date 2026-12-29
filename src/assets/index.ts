@@ -17,7 +17,7 @@ export { default as ERROR_ILLUSTRATION } from './error.svg';
 // App preview images
 export { default as EXAMPLE_PREVIEW } from './example-app.svg';
 export { default as OES_PREVIEW } from './oes.png';
-export { default as BYDASH_PREVIEW } from './ByDash.png';
+export { default as BYDASH_PREVIEW } from './slideshow.png';
 export { default as RSTORIES_PREVIEW } from './story-icon.svg';
 
 // Book cover images

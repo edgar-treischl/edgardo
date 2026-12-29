@@ -31,7 +31,7 @@ export const appRegistry: AppRegistryEntry[] = [
     previewAlt: 'Vorschau der ByDash App.',
     allowedRoles: ['user', 'admin'],
     // @ts-expect-error - Federated module, type definition not available at compile time
-    loader: () => import('bydash/DashBoardApp'),
+    loader: () => import('bydash/App'),
   },
   {
     name: 'class',

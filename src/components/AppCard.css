@@ -16,14 +16,13 @@
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 180ms ease;
   text-decoration: none;
   color: inherit;
-  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.08);
   position: relative;
-  overflow: visible;
 }
 
 .shell__appCard::before {
@@ -32,16 +31,15 @@
   inset: 0;
   background: linear-gradient(135deg, transparent 0%, rgba(0, 152, 212, 0.05) 100%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 180ms ease;
   border-radius: 12px;
   pointer-events: none;
   z-index: 1;
 }
 
 .shell__appCard:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 32px rgba(0, 152, 212, 0.15);
-  border-color: rgba(0, 152, 212, 0.2);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  border-color: #cbd5e1;
 }
 
 .shell__appCard:hover::before {
@@ -49,20 +47,20 @@
 }
 
 .shell__appCard:active {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 16px rgba(0, 152, 212, 0.1);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.10);
 }
 
 .shell__appCardPreview {
   width: 100%;
   height: 200px;
-  background: linear-gradient(135deg, #f8fbff 0%, #f1f5f9 100%);
+  background: #f8fbff;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   position: relative;
   flex-shrink: 0;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .shell__appCardPreview::after {
@@ -79,13 +77,16 @@
 .shell__appCardImage {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform 180ms ease;
+  display: block;
+  position: relative;
+  z-index: 1;
 }
 
 .shell__appCard:hover .shell__appCardImage {
-  transform: scale(1.05);
+  transform: none;
 }
 
 .shell__appCardPreviewTitle {
@@ -134,7 +135,7 @@
   font-size: 20px;
   color: #0098d4;
   opacity: 0;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 180ms ease;
   align-self: flex-start;
   margin-top: auto;
   padding-top: 8px;
@@ -206,10 +207,6 @@
   .shell__appCardArrow {
     font-size: 18px;
   }
-
-  .shell__appCard:hover {
-    transform: translateY(-4px);
-  }
 }
 
 @media (max-width: 480px) {
@@ -236,10 +233,6 @@
 
   .shell__appCardArrow {
     font-size: 16px;
-  }
-
-  .shell__appCard:hover {
-    transform: translateY(-2px);
   }
 }
 

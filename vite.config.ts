@@ -11,7 +11,7 @@ function getRemotes() {
       class: 'http://localhost:5175/assets/remoteEntry.js',
       oes: 'http://localhost:5176/assets/remoteEntry.js',
       rstories: 'https://edgar-treischl.github.io/edgars-storybook/assets/remoteEntry.js',
-      bydash: 'http://localhost:5174/assets/remoteEntry.js',
+      bydash: 'https://edgar-treischl.github.io/edgars-slidebook/assets/remoteEntry.js',
     };
   }
   
@@ -19,7 +19,7 @@ function getRemotes() {
     class: 'https://edgar-treischl.github.io/klassenwiederholung-mfe/assets/remoteEntry.js',
     oes: 'https://edgar-treischl.github.io/paul-mfe/assets/remoteEntry.js',
     rstories: 'https://edgar-treischl.github.io/edgars-storybook/assets/remoteEntry.js',
-    bydash: 'https://edgar-treischl.github.io/dash-board-mfe/assets/remoteEntry.js',
+    bydash: 'https://edgar-treischl.github.io/edgars-slidebook/assets/remoteEntry.js',
   };
 }
 
