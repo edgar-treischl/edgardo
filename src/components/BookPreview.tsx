@@ -2,6 +2,7 @@ import React from "react";
 import "./BookPreview.css";
 
 interface BookProps {
+  id?: string;
   title: string;
   cover: string;
   summary: string;
@@ -15,10 +16,18 @@ interface BookProps {
 
 interface BookPreviewProps {
   book: BookProps;
+  onViewBook?: () => void;
 }
 
-export default function BookPreview({ book }: BookPreviewProps) {
+export default function BookPreview({ book, onViewBook }: BookPreviewProps) {
   if (!book) return null;
+
+  const handleActionClick = (e: React.MouseEvent) => {
+    if (book.id === 'practice-r' && onViewBook) {
+      e.preventDefault();
+      onViewBook();
+    }
+  };
 
   return (
     <article className="book-preview">
@@ -51,14 +60,23 @@ export default function BookPreview({ book }: BookPreviewProps) {
         )}
 
         {book.purchaseUrl && (
-          <a
-            className="book-preview__button"
-            href={book.purchaseUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Purchase
-          </a>
+          book.id === 'practice-r' ? (
+            <button
+              className="book-preview__button"
+              onClick={handleActionClick}
+            >
+              View Details
+            </button>
+          ) : (
+            <a
+              className="book-preview__button"
+              href={book.purchaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Purchase
+            </a>
+          )
         )}
       </div>
     </article>

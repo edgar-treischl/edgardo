@@ -5,6 +5,7 @@ import './src/components/MinimalShell.css';
 import Home from './src/pages/Home';
 import About from './src/pages/About';
 import Books from './src/pages/Books';
+import PracticeRPage from './src/pages/PracticeRPage';
 import { AppsPage } from './src/pages/AppsPage';
 import { AppErrorPage } from './src/pages/AppErrorPage';
 import { appRegistry } from './src/platform/appRegistry';
@@ -20,7 +21,7 @@ interface UserProfile {
   role: string;
 }
 
-type CurrentPage = 'home' | 'about' | 'apps' | 'books';
+type CurrentPage = 'home' | 'about' | 'apps' | 'books' | 'practice-r';
 
 const federatedApps = appRegistry.map(entry => ({
   entry,
@@ -292,7 +293,8 @@ export default function App() {
       <main className="shell__content-area">
         {currentPage === 'home' && <Home onNavigate={navigateToPage} />}
         {currentPage === 'about' && <About />}
-        {currentPage === 'books' && <Books />}
+        {currentPage === 'books' && <Books onViewBook={navigateToPage} />}
+        {currentPage === 'practice-r' && <PracticeRPage />}
         {currentPage === 'apps' && !activeApp && !appError && (
           <AppsPage apps={appRegistry} onLoadApp={handleLoadApp} />
         )}

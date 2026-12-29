@@ -18,9 +18,9 @@ export { default as ERROR_ILLUSTRATION } from './error.svg';
 export { default as EXAMPLE_PREVIEW } from './example-app.svg';
 export { default as OES_PREVIEW } from './oes.png';
 export { default as BYDASH_PREVIEW } from './ByDash.png';
-export { default as RSTORIES_PREVIEW } from './rstories.png';
+export { default as RSTORIES_PREVIEW } from './story-icon.svg';
 
 // Book cover images
 export { default as PRACTICE_R_COVER } from './practice_r.jpeg';
-export { default as WIRKUNGSEVALUATION_COVER } from './wirkungsevaluation.png';
+export { default as WIRKUNGSEVALUATION_COVER } from './wirkungsevaluation.jpg';
 

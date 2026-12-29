@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Mark Studio</title>
+<style>
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --text: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --accent: #276dc3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 32px 20px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.app {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header { margin-bottom: 28px; }
+
+header h1 {
+  font-size: 25px;
+  margin: 0 0 6px;
+  letter-spacing: -0.8px;
+}
+
+header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px;
+}
+
+h2 {
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+
+.preview {
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  background-color: #f4f4f5;
+  background-image:
+    linear-gradient(45deg,#e4e4e7 25%,transparent 25%),
+    linear-gradient(-45deg,#e4e4e7 25%,transparent 25%),
+    linear-gradient(45deg,transparent 75%,#e4e4e7 75%),
+    linear-gradient(-45deg,transparent 75%,#e4e4e7 75%);
+  background-size: 20px 20px;
+  background-position: 0 0,0 10px,10px -10px,-10px 0;
+  border-radius: 10px;
+}
+
+.brand-mark {
+  width: 128px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+  border-radius: 32px;
+  background: #276dc3;
+  color: white;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1;
+  overflow: hidden;
+  transition: all 150ms ease;
+}
+
+.sizes {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 28px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.size-item {
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.size-icon {
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  background: #276dc3;
+  color: white;
+  font-weight: 700;
+  border-radius: 25%;
+  overflow: hidden;
+}
+
+.field { margin-bottom: 18px; }
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus { border-color: var(--accent); }
+
+input[type="color"] {
+  width: 100%;
+  height: 38px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  background: white;
+}
+
+input[type="range"] { width: 100%; }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.value {
+  float: right;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity .15s;
+}
+
+button:hover { opacity: .8; }
+
+.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.secondary {
+  background: #f4f4f5;
+  color: #27272a;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.actions button:first-child { grid-column: span 2; }
+
+.presets {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.preset {
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border-radius: 7px;
+  border: 2px solid white;
+  outline: 1px solid var(--border);
+}
+
+@media(max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  body { padding: 20px 12px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+<header>
+  <h1>Brand Mark Studio</h1>
+  <p>Create, customize and export your brand-mark app icons.</p>
+</header>
+
+<div class="workspace">
+
+  <section class="panel">
+    <h2>Live Preview</h2>
+
+    <div class="preview">
+      <div class="brand-mark" id="mainIcon">B</div>
+    </div>
+
+    <div class="sizes" id="sizePreviews"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Customize your icon</h2>
+
+    <div class="field">
+      <label for="mark">Brand mark / Text</label>
+      <input id="mark" type="text" maxlength="4" value="B">
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="bgColor">Background</label>
+        <input id="bgColor" type="color" value="#276dc3">
+      </div>
+      <div class="field">
+        <label for="fgColor">Foreground</label>
+        <input id="fgColor" type="color" value="#ffffff">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Color presets</label>
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <div class="field">
+      <label>
+        Border radius
+        <span class="value" id="radiusValue">25%</span>
+      </label>
+      <input id="radius" type="range" min="0" max="50" value="25">
+    </div>
+
+    <div class="field">
+      <label>
+        Font size
+        <span class="value" id="fontValue">50%</span>
+      </label>
+      <input id="fontSize" type="range" min="20" max="90" value="50">
+    </div>
+
+    <div class="field">
+      <label>
+        Font weight
+        <span class="value" id="weightValue">700</span>
+      </label>
+      <input id="weight" type="range" min="300" max="900" step="100" value="700">
+    </div>
+
+    <div class="field">
+      <label for="font">Font family</label>
+      <select id="font" style="width:100%;padding:10px;border:1px solid #e4e4e7;border-radius:7px">
+        <option value="Arial, sans-serif">Arial</option>
+        <option value="Inter, sans-serif">Inter</option>
+        <option value="system-ui, sans-serif">System UI</option>
+        <option value="Georgia, serif">Georgia</option>
+        <option value="monospace">Monospace</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button class="primary" id="pngBtn">Download PNG</button>
+      <button class="secondary" id="svgBtn">Download SVG</button>
+      <button class="secondary" id="allBtn">Download all sizes</button>
+      <button class="secondary" id="resetBtn">Reset</button>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const defaults = {
+  mark: "B",
+  bgColor: "#276dc3",
+  fgColor: "#ffffff",
+  radius: 25,
+  fontSize: 50,
+  weight: 700,
+  font: "Arial, sans-serif"
+};
+
+const presets = [
+  ["#276dc3","#ffffff"],
+  ["#18181b","#ffffff"],
+  ["#16a36a","#ffffff"],
+  ["#7c3aed","#ffffff"],
+  ["#ea580c","#ffffff"],
+  ["#facc15","#18181b"],
+  ["#ec4899","#ffffff"],
+  ["#ffffff","#18181b"]
+];
+
+presets.forEach(([bg,fg]) => {
+  const b = document.createElement("button");
+  b.className = "preset";
+  b.style.background = bg;
+  b.title = bg;
+  b.onclick = () => {
+    $("bgColor").value = bg;
+    $("fgColor").value = fg;
+    update();
+  };
+  $("presets").appendChild(b);
+});
+
+const fields = [
+  "mark","bgColor","fgColor","radius",
+  "fontSize","weight","font"
+];
+
+fields.forEach(id => {
+  $(id).addEventListener("input", update);
+});
+
+function update() {
+  const mark = $("mark").value || " ";
+  const bg = $("bgColor").value;
+  const fg = $("fgColor").value;
+  const radius = $("radius").value;
+  const fontSize = $("fontSize").value;
+  const weight = $("weight").value;
+  const font = $("font").value;
+
+  $("radiusValue").textContent = radius + "%";
+  $("fontValue").textContent = fontSize + "%";
+  $("weightValue").textContent = weight;
+
+  const icon = $("mainIcon");
+  icon.textContent = mark;
+  icon.style.background = bg;
+  icon.style.color = fg;
+  icon.style.borderRadius = radius + "%";
+  icon.style.fontSize = fontSize + "%";
+  icon.style.fontWeight = weight;
+  icon.style.fontFamily = font;
+
+  $("sizePreviews").innerHTML = "";
+
+  [16,32,48,64].forEach(size => {
+    const item = document.createElement("div");
+    item.className = "size-item";
+
+    const preview = document.createElement("div");
+    preview.className = "size-icon";
+    preview.style.width = size + "px";
+    preview.style.height = size + "px";
+    preview.style.background = bg;
+    preview.style.color = fg;
+    preview.style.borderRadius = radius + "%";
+    preview.style.fontSize = (size * fontSize / 100) + "px";
+    preview.style.fontWeight = weight;
+    preview.style.fontFamily = font;
+    preview.textContent = mark;
+
+    const caption = document.createElement("div");
+    caption.textContent = size + "px";
+
+    item.append(preview,caption);
+    $("sizePreviews").appendChild(item);
+  });
+}
+
+function getSVG(size) {
+  const mark = $("mark").value || " ";
+  const bg = $("bgColor").value;
+  const fg = $("fgColor").value;
+  const radius = $("radius").value;
+  const fontSize = $("fontSize").value;
+  const weight = $("weight").value;
+  const font = $("font").value;
+
+  const safe = mark.replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;");
+
+  const family = font.split(",")[0].replace(/[^a-zA-Z0-9 -]/g,"");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg"
+    width="${size}" height="${size}"
+    viewBox="0 0 100 100">
+    <rect width="100" height="100"
+      rx="${radius/2}" fill="${bg}"/>
+    <text x="50" y="50"
+      dominant-baseline="central"
+      text-anchor="middle"
+      font-family="${family}"
+      font-size="${fontSize}"
+      font-weight="${weight}"
+      fill="${fg}">${safe}</text>
+  </svg>`;
+}
+
+function download(data, name, type) {
+  const blob = new Blob([data], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function savePNG(size) {
+  const svg = getSVG(size);
+  const blob = new Blob([svg], {type:"image/svg+xml"});
+  const url = URL.createObjectURL(blob);
+  const img = new Image();
+
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img,0,0,size,size);
+
+    canvas.toBlob(png => {
+      const pngUrl = URL.createObjectURL(png);
+      const a = document.createElement("a");
+      a.href = pngUrl;
+      a.download = `brand-icon-${size}.png`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(pngUrl),1000);
+      URL.revokeObjectURL(url);
+    },"image/png");
+  };
+
+  img.onerror = () => URL.revokeObjectURL(url);
+  img.src = url;
+}
+
+$("pngBtn").onclick = () => savePNG(512);
+
+$("svgBtn").onclick = () => {
+  download(getSVG(512),"brand-icon.svg","image/svg+xml");
+};
+
+$("allBtn").onclick = () => {
+  [16,32,48,64,180,192,512].forEach((size,i) => {
+    setTimeout(() => savePNG(size), i * 350);
+  });
+};
+
+$("resetBtn").onclick = () => {
+  fields.forEach(id => $(id).value = defaults[id]);
+  update();
+};
+
+update();
+</script>
+</body>
+</html>

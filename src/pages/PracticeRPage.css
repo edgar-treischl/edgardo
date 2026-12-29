@@ -1,0 +1,518 @@
+/* ============================================================================
+   PRACTICE R PAGE - Premium Editorial Layout with Book Focus
+   High-end design for a detailed book showcase with sophisticated styling
+   ============================================================================ */
+
+.practice-r-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-bg-primary);
+}
+
+/* ============================================================================
+   HERO SECTION - Premium Book Launch Layout
+   ============================================================================ */
+
+.practice-r__hero {
+  width: 100%;
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, #f0f9ff 100%);
+  padding: calc(var(--space-section) * 1.5) var(--space-xxxl);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.practice-r__hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--space-section);
+  align-items: flex-start;
+}
+
+.practice-r__cover-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+}
+
+.practice-r__cover-image {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 10px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.practice-r__cover-image:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18), 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.practice-r__hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.practice-r__badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 6px 12px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-radius: 20px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.practice-r__title {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-dark-text);
+  letter-spacing: -0.8px;
+  font-family: var(--font-system);
+}
+
+.practice-r__subtitle {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-light-text);
+}
+
+.practice-r__author {
+  margin: 0;
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--color-primary);
+  letter-spacing: 0.3px;
+}
+
+.practice-r__description {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-light-text);
+  font-weight: 400;
+}
+
+.practice-r__cta-section {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin-top: var(--space-md);
+}
+
+.practice-r__purchase-btn {
+  display: inline-block;
+  padding: var(--space-md) var(--space-xxl);
+  background: var(--color-primary);
+  color: var(--color-text-inverted);
+  border: none;
+  border-radius: 3px;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(0, 152, 212, 0.25);
+}
+
+.practice-r__purchase-btn:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 152, 212, 0.35);
+}
+
+.practice-r__purchase-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 152, 212, 0.2);
+}
+
+.practice-r__purchase-btn--large {
+  padding: var(--space-lg) var(--space-xxxl);
+  font-size: var(--fs-lg);
+}
+
+.practice-r__price {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.3px;
+}
+
+.practice-r__quick-info {
+  display: flex;
+  gap: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(0, 152, 212, 0.1);
+  flex-wrap: wrap;
+}
+
+.practice-r__info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.practice-r__info-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-light-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.practice-r__info-value {
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--color-dark-text);
+}
+
+/* ============================================================================
+   CONTENT SECTIONS - Clean, Readable Layouts
+   ============================================================================ */
+
+.practice-r__section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-section) var(--space-xxxl);
+}
+
+.practice-r__section-title {
+  margin: 0 0 var(--space-xl) 0;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-dark-text);
+  letter-spacing: -0.4px;
+  font-family: var(--font-system);
+}
+
+/* ============================================================================
+   ABOUT/SUMMARY SECTION - Long-form Editorial
+   ============================================================================ */
+
+.practice-r__summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.practice-r__paragraph {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.8;
+  color: var(--color-light-text);
+  font-weight: 400;
+}
+
+/* ============================================================================
+   KEY FEATURES - Card Grid
+   ============================================================================ */
+
+.practice-r__features-section {
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.practice-r__features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.practice-r__feature-card {
+  display: flex;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-default);
+  border-radius: 3px;
+  transition: all var(--transition-base);
+}
+
+.practice-r__feature-card:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: 0 4px 12px rgba(0, 152, 212, 0.1);
+  transform: translateY(-1px);
+}
+
+.practice-r__feature-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: var(--fs-base);
+}
+
+.practice-r__feature-text {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--color-dark-text);
+  font-weight: 500;
+}
+
+/* ============================================================================
+   QUOTES SECTION - Subtle, Elegant Typography
+   ============================================================================ */
+
+.practice-r__quotes-section {
+  background: var(--color-bg-primary);
+  border-top: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-default);
+  padding: var(--space-section) var(--space-xxxl);
+}
+
+.practice-r__quotes-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  align-items: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.practice-r__quote-display {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  text-align: center;
+  padding: var(--space-section);
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-default);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  position: relative;
+}
+
+.practice-r__quote-mark {
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--color-primary-light);
+  line-height: 1;
+  margin: 0;
+  opacity: 0.4;
+}
+
+.practice-r__quote {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.7;
+  color: var(--color-dark-text);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  font-family: 'Georgia', serif;
+  font-style: italic;
+}
+
+.practice-r__quote-context {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--color-light-gray);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.practice-r__quotes-nav {
+  display: flex;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: center;
+}
+
+.practice-r__quote-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-border-default);
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  padding: 0;
+}
+
+.practice-r__quote-dot:hover {
+  border-color: var(--color-primary-light);
+  transform: scale(1.1);
+  background: var(--color-primary-light);
+}
+
+.practice-r__quote-dot--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN - Desktop to Mobile
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+  .practice-r__hero-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .practice-r__cover-wrapper {
+    justify-content: center;
+  }
+
+  .practice-r__cover-image {
+    max-width: 250px;
+  }
+
+  .practice-r__title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .practice-r__hero {
+    padding: var(--space-section) var(--space-xxl);
+  }
+
+  .practice-r__section {
+    padding: var(--space-section) var(--space-xxl);
+  }
+
+  .practice-r__title {
+    font-size: 2rem;
+  }
+
+  .practice-r__subtitle {
+    font-size: var(--fs-lg);
+  }
+
+  .practice-r__section-title {
+    font-size: var(--fs-xl);
+  }
+
+  .practice-r__quote {
+    font-size: 1.25rem;
+  }
+
+  .practice-r__quick-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .practice-r__features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .practice-r__hero {
+    padding: var(--space-lg) var(--space-lg);
+  }
+
+  .practice-r__section {
+    padding: var(--space-lg) var(--space-lg);
+  }
+
+  .practice-r__title {
+    font-size: 1.75rem;
+  }
+
+  .practice-r__subtitle {
+    font-size: var(--fs-base);
+  }
+
+  .practice-r__section-title {
+    font-size: var(--fs-lg);
+  }
+
+  .practice-r__cover-image {
+    max-width: 200px;
+  }
+
+  .practice-r__quote {
+    font-size: 1.1rem;
+  }
+
+  .practice-r__purchase-btn {
+    width: 100%;
+    text-align: center;
+    padding: var(--space-md) var(--space-lg);
+  }
+
+  .practice-r__purchase-btn--large {
+    width: 100%;
+  }
+
+  .practice-r__cta-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .practice-r__price {
+    font-size: 1.5rem;
+  }
+
+  .practice-r__quick-info {
+    gap: var(--space-sm);
+  }
+
+  .practice-r__info-item {
+    gap: 1px;
+  }
+
+  .practice-r__info-label {
+    font-size: 10px;
+  }
+
+  .practice-r__info-value {
+    font-size: var(--fs-sm);
+  }
+
+  .practice-r__quote-display {
+    padding: var(--space-lg);
+  }
+
+  .practice-r__quote-mark {
+    font-size: 2.5rem;
+  }
+}
+
+/* ============================================================================
+   PRINT STYLES - For PDF / Print View
+   ============================================================================ */
+
+@media print {
+  .practice-r__hero {
+    break-inside: avoid;
+  }
+
+  .practice-r__purchase-btn {
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+    background: transparent;
+  }
+
+  .practice-r__quotes-section {
+    break-inside: avoid;
+  }
+}
