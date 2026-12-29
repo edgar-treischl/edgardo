@@ -9,15 +9,9 @@ import { AppErrorPage } from './src/pages/AppErrorPage';
 import { appRegistry } from './src/platform/appRegistry';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
 import { LoadingOverlay } from './src/components/LoadingOverlay';
-import { AboutIcon, AppsIcon, BooksIcon } from './src/assets';
+import { NavBar } from './src/components/NavBar';
 
 const COMPACT_HYSTERESIS_PX = 24;
-
-interface UserProfile {
-  initials: string;
-  name: string;
-  role: string;
-}
 
 type CurrentPage = 'home' | 'about' | 'apps' | 'books' | 'practice-r';
 
@@ -27,12 +21,6 @@ const federatedApps = appRegistry.map(entry => ({
 }));
 
 export default function App() {
-  const [user] = useState<UserProfile>({
-    initials: 'ET',
-    name: 'Edgar Treischl',
-    role: 'Data Scientist',
-  });
-
   const [currentPage, setCurrentPage] = useState<CurrentPage>('home');
   const [activeApp, setActiveApp] = useState<(typeof federatedApps)[number] | null>(null);
   const [appError, setAppError] = useState<{ app: (typeof federatedApps)[number]; error: Error } | null>(null);
@@ -48,10 +36,6 @@ export default function App() {
     setAppError(null);
     setCurrentPage(page);
     setIsMobileNavOpen(false);
-  };
-
-  const handleLogout = () => {
-    alert('Logout functionality not implemented in this mock');
   };
 
   const handleLoadApp = (appName: string) => {
@@ -127,165 +111,15 @@ export default function App() {
 
   return (
     <div className="shell__wrapper">
-      {/* Header with adaptive layout */}
-      <header className={`shell__header ${isCompact ? 'shell__header--compact' : ''}`}>
-        <div className="shell__header-inner" ref={headerBarRef}>
-          {/* Brand Button */}
-          <button
-            className="shell__header-brand-button"
-            onClick={() => navigateToPage('home')}
-            title="Home"
-          >
-            <div className="shell__header-brand-logo">E</div>
-            <span className="shell__header-brand-text">edgardo</span>
-          </button>
-
-          {/* Burger Menu Button (shown in compact mode) */}
-          <button
-            className={`shell__header-burger-button ${isMobileNavOpen ? 'shell__header-burger-button--active' : ''}`}
-            onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
-            title="Menu"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          </button>
-
-          {/* Navigation with Icons */}
-          <nav className="shell__header-nav">
-            <ul className="shell__header-nav-list">
-              <li>
-                <button
-                  className={`shell__header-nav-tab ${currentPage === 'about' ? 'shell__header-nav-tab--active' : ''}`}
-                  onClick={() => navigateToPage('about')}
-                  title="About"
-                >
-                  <AboutIcon className="shell__header-nav-icon" />
-                  <span>About</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  className={`shell__header-nav-tab ${currentPage === 'books' ? 'shell__header-nav-tab--active' : ''}`}
-                  onClick={() => navigateToPage('books')}
-                  title="Books"
-                >
-                  <BooksIcon className="shell__header-nav-icon" />
-                  <span>Books</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  className={`shell__header-nav-tab ${currentPage === 'apps' ? 'shell__header-nav-tab--active' : ''}`}
-                  onClick={() => navigateToPage('apps')}
-                  title="Apps"
-                >
-                  <AppsIcon className="shell__header-nav-icon" />
-                  <span>Apps</span>
-                </button>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Right Actions Area */}
-          <div className="shell__header-actions">
-            <div className="shell__header-user-menu">
-              <button
-                className="shell__header-user-menu-button"
-                title={user.name}
-              >
-                {user.initials}
-              </button>
-            </div>
-
-            <button
-              className="shell__header-logout-btn"
-              onClick={handleLogout}
-              title="Logout"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                <polyline points="16 17 21 12 16 7" />
-                <line x1="21" y1="12" x2="9" y2="12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Hidden Measurer for Responsive Breakpoint Detection */}
-        <div className="shell__header-measurer" ref={measureRef}>
-          <div className="shell__header-brand-logo">E</div>
-          <nav className="shell__header-nav">
-            <ul className="shell__header-nav-list">
-              <li>
-                <button className="shell__header-nav-tab">
-                  <AboutIcon className="shell__header-nav-icon" />
-                  <span>About</span>
-                </button>
-              </li>
-              <li>
-                <button className="shell__header-nav-tab">
-                  <BooksIcon className="shell__header-nav-icon" />
-                  <span>Books</span>
-                </button>
-              </li>
-              <li>
-                <button className="shell__header-nav-tab">
-                  <AppsIcon className="shell__header-nav-icon" />
-                  <span>Apps</span>
-                </button>
-              </li>
-            </ul>
-          </nav>
-          <div className="shell__header-actions">
-            <button className="shell__header-user-menu-button">ET</button>
-            <button className="shell__header-logout-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                <polyline points="16 17 21 12 16 7" />
-                <line x1="21" y1="12" x2="9" y2="12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation Overlay */}
-        {isMobileNavOpen && (
-          <div
-            className="shell__header-mobile-nav-overlay"
-            onClick={() => setIsMobileNavOpen(false)}
-          />
-        )}
-
-        {/* Mobile Navigation Drawer */}
-        {isMobileNavOpen && (
-          <div className="shell__header-mobile-nav">
-            <button
-              className={`shell__header-mobile-nav-item ${currentPage === 'about' ? 'shell__header-mobile-nav-item--active' : ''}`}
-              onClick={() => navigateToPage('about')}
-            >
-              <AboutIcon className="shell__header-mobile-nav-icon" />
-              <span>About</span>
-            </button>
-            <button
-              className={`shell__header-mobile-nav-item ${currentPage === 'books' ? 'shell__header-mobile-nav-item--active' : ''}`}
-              onClick={() => navigateToPage('books')}
-            >
-              <BooksIcon className="shell__header-mobile-nav-icon" />
-              <span>Books</span>
-            </button>
-            <button
-              className={`shell__header-mobile-nav-item ${currentPage === 'apps' ? 'shell__header-mobile-nav-item--active' : ''}`}
-              onClick={() => navigateToPage('apps')}
-            >
-              <AppsIcon className="shell__header-mobile-nav-icon" />
-              <span>Apps</span>
-            </button>
-          </div>
-        )}
-      </header>
+      <NavBar
+        currentPage={currentPage}
+        onNavigate={navigateToPage}
+        isCompact={isCompact}
+        isMobileNavOpen={isMobileNavOpen}
+        onToggleMobileNav={() => setIsMobileNavOpen(!isMobileNavOpen)}
+        headerBarRef={headerBarRef}
+        measureRef={measureRef}
+      />
 
       {/* Main Content Area */}
       <main className="shell__content-area">

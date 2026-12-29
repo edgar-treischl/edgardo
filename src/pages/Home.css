@@ -14,15 +14,19 @@
 
 .home__heroSection {
   position: relative;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
   padding: 80px 48px;
   overflow: hidden;
-  background-color: white;
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, #f0f9ff 100%);
 }
 
 .home__heroContainer {
+  max-width: 1200px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 80px;
