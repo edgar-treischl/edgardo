@@ -1,0 +1,45 @@
+/* ============================================================================
+   APPS PAGE - Remote Apps Showcase
+   Matches the overall app design system with consistent spacing and styling
+   ============================================================================ */
+
+.shell__appsPanel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-bg-primary);
+}
+
+/* ============================================================================
+   EMPTY STATE
+   ============================================================================ */
+
+.shell__appsEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  text-align: center;
+}
+
+.shell__appsEmptyText {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+  /* Responsive adjustments handled by books__section and shell__appGrid */
+}
+
+@media (max-width: 768px) {
+  /* Responsive adjustments handled by books__section and shell__appGrid */
+}
+
+@media (max-width: 480px) {
+  /* Responsive adjustments handled by books__section and shell__appGrid */
+}

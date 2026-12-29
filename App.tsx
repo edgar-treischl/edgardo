@@ -1,6 +1,4 @@
 import { lazy, Suspense, useRef, useState, useLayoutEffect } from 'react';
-import './src/styles/tokens.css';
-import './src/styles/global.css';
 import './src/components/MinimalShell.css';
 import Home from './src/pages/Home';
 import About from './src/pages/About';
@@ -10,7 +8,7 @@ import { AppsPage } from './src/pages/AppsPage';
 import { AppErrorPage } from './src/pages/AppErrorPage';
 import { appRegistry } from './src/platform/appRegistry';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
-import BlocksSpinner from './src/components/BlockSpinner';
+import { LoadingOverlay } from './src/components/LoadingOverlay';
 import { AboutIcon, AppsIcon, BooksIcon } from './src/assets';
 
 const COMPACT_HYSTERESIS_PX = 24;
@@ -319,7 +317,7 @@ export default function App() {
                 return null;
               }}
             >
-              <Suspense fallback={<BlocksSpinner />}>
+              <Suspense fallback={<LoadingOverlay appName={activeApp.entry.displayName} message="Initializing remote application..." />}>
                 <activeApp.Component />
               </Suspense>
             </ErrorBoundary>

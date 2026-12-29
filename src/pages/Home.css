@@ -1,7 +1,11 @@
 /* Home Page - Styled within shell__panel */
 
 .home-panel {
-  /* inherits width: 100% from shell__panel, constrained by shell__content max-width: 1600px */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-bg-primary);
+  min-height: 100%;
 }
 
 /* ============================================================================
@@ -11,6 +15,8 @@
 .home__heroSection {
   position: relative;
   width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
   padding: 80px 48px;
   overflow: hidden;
   background-color: white;

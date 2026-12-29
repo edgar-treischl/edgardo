@@ -2,7 +2,7 @@ import type { AppRegistryEntry } from '../platform/appRegistry';
 import PageHeader from '../components/PageHeader';
 import { AppCard } from '../components/AppCard';
 import '../components/PageHeader.css';
-import '../styles/components/ShellHome.css';
+import '../pages/AppsPage.css';
 
 type AppsPageProps = {
   apps: AppRegistryEntry[];

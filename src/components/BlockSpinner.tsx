@@ -1,5 +1,5 @@
-import "../styles/components/BlockSpinner.css";
 import type { CSSProperties } from 'react';
+import '../../src/index.css';
 
 export default function BlocksSpinner({ size = 48, color = "var(--color-highlight)" }) {
   const spinnerStyle: CSSProperties & Record<string, string> = {

@@ -1,7 +1,12 @@
 /* About Page - Styled within shell__panel */
 
 .about-panel {
-  /* inherits width: 100% from shell__panel, constrained by shell__content max-width: 1600px */
+  /* Full width with white background to cover shell background */
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-bg-primary);
+  min-height: 100%;
 }
 
 /* ============================================================================
@@ -11,6 +16,8 @@
 .about__heroSection {
   position: relative;
   width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
   padding: 80px 48px;
   overflow: hidden;
   background-color: white;
@@ -105,6 +112,8 @@
 
 .about-content-section {
   padding: 0 48px 48px 48px;
+  max-width: 1000px;
+  margin: 0 auto;
 }
 
 .about-content-section h2 {
@@ -127,6 +136,9 @@
 .page-section {
   margin-top: 3rem;
   padding: 0 48px;
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .page-section:first-of-type {
@@ -228,7 +240,7 @@
 .publication-card {
   padding: 1rem;
   margin-bottom: 1rem;
-  background: var(--color-bg-secondary);
+  background: var(--color-bg-primary);
   border: 1px solid var(--color-input-border);
   border-radius: 6px;
   line-height: 1.7;
