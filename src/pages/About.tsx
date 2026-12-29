@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
 import LanguageBar from '../components/LanguageBar';
 import TopicTree from '../components/TopicTree';
-import { AVATAR_IMAGE } from '../assets';
+import { AVATAR_IMAGE, CAPTAIN_IMAGE } from '../assets';
 import './About.css';
 
 const items = [
@@ -291,8 +291,18 @@ export default function About() {
         <p>
           Outside of research, I enjoy jogging, swimming, and biking.
           These activities help me maintain balance and often provide
-          space for new ideas to emerge.
+          space for new ideas to emerge. Not into nautic yet.
         </p>
+      </FadeIn>
+
+      {/* ===================== */}
+      {/* Captain Image */}
+      {/* ===================== */}
+
+      <FadeIn className="page-section">
+        <div className="captain-image-container">
+          <img src={CAPTAIN_IMAGE} alt="Captain Edgar" />
+        </div>
       </FadeIn>
 
       </div>

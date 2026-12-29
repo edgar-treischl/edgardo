@@ -4,9 +4,9 @@
 export { AboutIcon, AppsIcon, BooksIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, PdfIcon } from './icons';
 
 // Core app assets
-export { default as AVATAR_IMAGE } from './avatar.webp';
-export { default as CIRCLE_IMAGE } from './circles.png';
-
+export { default as AVATAR_IMAGE } from './edgar_tintin2.png';
+export { default as CIRCLE_IMAGE } from './edgar_tintin.png';
+export { default as CAPTAIN_IMAGE } from './captain_edgar.png';
 
 // Demo/page hero images
 export { default as GETTING_STARTED_HERO } from './hero.png';
