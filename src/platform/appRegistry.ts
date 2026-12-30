@@ -16,8 +16,8 @@ export type AppRegistryEntry = RegistryEntryWithPreview & {
 
 export const appRegistry: AppRegistryEntry[] = [
   {
-    name: 'SlideBookApp',
-    displayName: 'SlideBook',
+    name: 'SlideshowApp',
+    displayName: 'Slideshow',
     type: 'analytical',
     responsible: 'Edgar Treischl',
     email: 'edgar.treischl@isb.bayern.de',
@@ -25,13 +25,13 @@ export const appRegistry: AppRegistryEntry[] = [
     version: '0.0.0.1',
     data: 'unknown',
     data_update: 'unknown',
-    route: '/slidebook',
+    route: '/slideshow',
     description: 'All public slides in one place.',
     previewImage: SLIDEBOOK_PREVIEW,
-    previewAlt: 'Vorschau der SlideBook App.',
+    previewAlt: 'Vorschau der Slideshow App.',
     allowedRoles: ['user', 'admin'],
     // @ts-expect-error - Federated module, type definition not available at compile time
-    loader: () => import('slidebook/App'),
+    loader: () => import('slideshow/App'),
   },
   {
     name: 'class',
@@ -53,7 +53,7 @@ export const appRegistry: AppRegistryEntry[] = [
   },
   {
     name: 'rstories',
-    displayName: 'R Stories',
+    displayName: 'Storybook',
     type: 'analytical',
     responsible: 'Edgar Treischl',
     email: 'edgar.treischl@isb.bayern.de',

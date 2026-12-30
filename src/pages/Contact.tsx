@@ -14,7 +14,7 @@ export default function Contact() {
               Let's Connect
             </h1>
             <p className="contact__heroDescription">
-              I enjoy discussing data science and platform architecture. Reach out with ideas or questions.
+              Reach out with ideas, questions, anything goes.
             </p>
           </div>
 
@@ -39,7 +39,7 @@ export default function Contact() {
               Write a note
             </h2>
             <p className="contact__formMeta">
-              A few lines are enough. I read every message myself and
+              A few lines are enough. Issues, ideas, or just a hello. I
               usually reply within a couple of days.
             </p>
           </div>
