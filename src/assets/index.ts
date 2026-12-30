@@ -4,7 +4,7 @@
 export { AboutIcon, AppsIcon, BooksIcon, ContactIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, PdfIcon } from './icons';
 
 // Core app assets
-export { default as AVATAR_IMAGE } from './edgar_tintin2.png';
+export { default as AVATAR_IMAGE } from './avatar.webp';
 export { default as CIRCLE_IMAGE } from './edgar_tintin.png';
 export { default as CAPTAIN_IMAGE } from './captain_edgar.png';
 export { default as WRITER_IMAGE } from './edgar_writer2.png';
