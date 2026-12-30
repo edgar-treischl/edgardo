@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import {EXAMPLE_PREVIEW, OES_PREVIEW, BYDASH_PREVIEW, RSTORIES_PREVIEW } from '../assets';
+import {EXAMPLE_PREVIEW, OES_PREVIEW, SLIDEBOOK_PREVIEW, RSTORIES_PREVIEW } from '../assets';
 import type { RegistryEntryWithPreview } from './registryTypes';
 
 export type AppRegistryEntry = RegistryEntryWithPreview & {
@@ -16,8 +16,8 @@ export type AppRegistryEntry = RegistryEntryWithPreview & {
 
 export const appRegistry: AppRegistryEntry[] = [
   {
-    name: 'DashBoardApp',
-    displayName: 'ByDash',
+    name: 'SlideBookApp',
+    displayName: 'SlideBook',
     type: 'analytical',
     responsible: 'Edgar Treischl',
     email: 'edgar.treischl@isb.bayern.de',
@@ -25,13 +25,13 @@ export const appRegistry: AppRegistryEntry[] = [
     version: '0.0.0.1',
     data: 'unknown',
     data_update: 'unknown',
-    route: '/bydash',
-    description: 'Fiktives Steuerungstool für den Freistaat Bayern.',
-    previewImage: BYDASH_PREVIEW,
-    previewAlt: 'Vorschau der ByDash App.',
+    route: '/slidebook',
+    description: 'All public slides in one place.',
+    previewImage: SLIDEBOOK_PREVIEW,
+    previewAlt: 'Vorschau der SlideBook App.',
     allowedRoles: ['user', 'admin'],
     // @ts-expect-error - Federated module, type definition not available at compile time
-    loader: () => import('bydash/App'),
+    loader: () => import('slidebook/App'),
   },
   {
     name: 'class',
@@ -62,29 +62,11 @@ export const appRegistry: AppRegistryEntry[] = [
     data: 'None',
     data_update: 'yearly',
     route: '/rstories',
-    description: 'Ziele und Maßnahmen der SCP Schulen',
+    description: 'My Story book for R, Python, and JS.',
     previewImage: RSTORIES_PREVIEW,
-    previewAlt: 'Vorschau der SCP Prototyp App.',
+    previewAlt: 'Vorschau der R Stories.',
     allowedRoles: ['user', 'admin'],
     // @ts-expect-error - Federated module, type definition not available at compile time
     loader: () => import('rstories/App'),
-  },
-  {
-    name: 'oes',
-    displayName: 'OES',
-    type: 'analytical',
-    responsible: 'Edgar Treischl',
-    email: 'edgar.treischl@isb.bayern.de',
-    status: 'planed',
-    version: '1.0.0',
-    data: 'Externe Evaluation',
-    data_update: 'daily',
-    route: '/oes',
-    description: 'Fiktive Beispielergebnisse des Online Evaluation Systems.',
-    previewImage: OES_PREVIEW,
-    previewAlt: 'Vorschau der OES App.',
-    allowedRoles: ['admin'],
-    // @ts-expect-error - Federated module, type definition not available at compile time
-    loader: () => import('oes/OESApp'),
   },
 ];
