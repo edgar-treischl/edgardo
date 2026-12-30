@@ -447,6 +447,21 @@
   }
 }
 
+@media (max-width: 640px) {
+  /* Show burger menu on tablets and smaller */
+  .shell__header-burger-button {
+    display: flex;
+  }
+
+  .shell__header-nav {
+    display: none;
+  }
+
+  .shell__header-logout-btn {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .shell__header-nav {
     display: none;
