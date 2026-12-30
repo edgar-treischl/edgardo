@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import {EXAMPLE_PREVIEW, OES_PREVIEW, SLIDEBOOK_PREVIEW, RSTORIES_PREVIEW } from '../assets';
+import {EXAMPLE_PREVIEW, SLIDEBOOK_PREVIEW, RSTORIES_PREVIEW } from '../assets';
 import type { RegistryEntryWithPreview } from './registryTypes';
 
 export type AppRegistryEntry = RegistryEntryWithPreview & {
