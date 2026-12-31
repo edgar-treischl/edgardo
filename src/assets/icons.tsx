@@ -140,3 +140,16 @@ export function LinkedInIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function MediumIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42c1.87 0 3.38 2.88 3.38 6.42M24 12c0 2.98-.65 5.4-1.46 5.4-.8 0-1.46-2.42-1.46-5.4s.65-5.4 1.46-5.4c.81 0 1.46 2.42 1.46 5.4" />
+    </svg>
+  );
+}

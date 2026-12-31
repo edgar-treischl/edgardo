@@ -5,6 +5,7 @@ import About from './src/pages/About';
 import Books from './src/pages/Books';
 import Contact from './src/pages/Contact';
 import PracticeRPage from './src/pages/PracticeRPage';
+import MediumPage from './src/pages/Medium';
 import { AppsPage } from './src/pages/AppsPage';
 import { AppErrorPage } from './src/pages/AppErrorPage';
 import { appRegistry } from './src/platform/appRegistry';
@@ -14,7 +15,7 @@ import { NavBar } from './src/components/NavBar';
 
 const COMPACT_HYSTERESIS_PX = 24;
 
-type CurrentPage = 'home' | 'about' | 'contact' | 'apps' | 'books' | 'practice-r';
+type CurrentPage = 'home' | 'about' | 'contact' | 'apps' | 'books' | 'practice-r' | 'medium';
 
 const federatedApps = appRegistry.map(entry => ({
   entry,
@@ -129,6 +130,7 @@ export default function App() {
         {currentPage === 'contact' && <Contact />}
         {currentPage === 'books' && <Books onViewBook={navigateToPage} />}
         {currentPage === 'practice-r' && <PracticeRPage />}
+        {currentPage === 'medium' && <MediumPage />}
         {currentPage === 'apps' && !activeApp && !appError && (
           <AppsPage apps={appRegistry} onLoadApp={handleLoadApp} />
         )}

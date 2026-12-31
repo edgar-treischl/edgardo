@@ -1,7 +1,7 @@
 import { forwardRef } from 'react';
-import { AboutIcon, AppsIcon, BooksIcon, ContactIcon } from '../assets';
+import { AboutIcon, AppsIcon, BooksIcon, ContactIcon, MediumIcon } from '../assets';
 
-type CurrentPage = 'home' | 'about' | 'contact' | 'apps' | 'books' | 'practice-r';
+type CurrentPage = 'home' | 'about' | 'contact' | 'apps' | 'books' | 'practice-r' | 'medium';
 
 interface NavBarProps {
   currentPage: CurrentPage;
@@ -65,6 +65,16 @@ export const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
               </li>
               <li>
                 <button
+                  className={`shell__header-nav-tab ${currentPage === 'medium' ? 'shell__header-nav-tab--active' : ''}`}
+                  onClick={() => onNavigate('medium')}
+                  title="Medium"
+                >
+                  <MediumIcon className="shell__header-nav-icon" />
+                  <span>Medium</span>
+                </button>
+              </li>
+              <li>
+                <button
                   className={`shell__header-nav-tab ${currentPage === 'apps' ? 'shell__header-nav-tab--active' : ''}`}
                   onClick={() => onNavigate('apps')}
                   title="Apps"
@@ -110,6 +120,12 @@ export const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
               </li>
               <li>
                 <button className="shell__header-nav-tab">
+                  <MediumIcon className="shell__header-nav-icon" />
+                  <span>Medium</span>
+                </button>
+              </li>
+              <li>
+                <button className="shell__header-nav-tab">
                   <BooksIcon className="shell__header-nav-icon" />
                   <span>Books</span>
                 </button>
@@ -147,6 +163,13 @@ export const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
             >
               <AboutIcon className="shell__header-mobile-nav-icon" />
               <span>About</span>
+            </button>
+            <button
+              className={`shell__header-mobile-nav-item ${currentPage === 'medium' ? 'shell__header-mobile-nav-item--active' : ''}`}
+              onClick={() => onNavigate('medium')}
+            >
+              <MediumIcon className="shell__header-mobile-nav-icon" />
+              <span>Medium</span>
             </button>
             <button
               className={`shell__header-mobile-nav-item ${currentPage === 'books' ? 'shell__header-mobile-nav-item--active' : ''}`}

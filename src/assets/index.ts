@@ -1,7 +1,7 @@
 // Centralized asset imports
 
 // Icon components
-export { AboutIcon, AppsIcon, BooksIcon, ContactIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, PdfIcon } from './icons';
+export { AboutIcon, AppsIcon, BooksIcon, ContactIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, MediumIcon, PdfIcon } from './icons';
 
 // Core app assets
 export { default as AVATAR_IMAGE } from './avatar.webp';
