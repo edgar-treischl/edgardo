@@ -1,0 +1,29 @@
+/* ============================================================================
+   Shell Panel Styles - Reusable container component for pages
+   ============================================================================ */
+
+.shell__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding-top: 0;
+  background: #f8fafc;
+}
+
+.shell__panelBody {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: white;
+  border-radius: 28px;
+  margin: 16px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.shell__panelIframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+}

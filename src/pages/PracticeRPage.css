@@ -4,6 +4,9 @@
    ============================================================================ */
 
 .practice-r-panel {
+  /* Override shell__panel fixed height so this page can grow naturally. */
+  height: auto;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   width: 100%;

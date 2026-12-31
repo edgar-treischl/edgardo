@@ -1,5 +1,6 @@
 import { lazy, Suspense, useRef, useState, useLayoutEffect } from 'react';
 import './src/components/MinimalShell.css';
+import './src/styles/shell.css';
 import Home from './src/pages/Home';
 import About from './src/pages/About';
 import Books from './src/pages/Books';

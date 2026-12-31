@@ -1,6 +1,9 @@
 /* Home Page - Styled within shell__panel */
 
 .home-panel {
+  /* Override shell__panel height: Home needs natural scrollable height,
+     not a fixed 100vh box (which can squeeze/clip overflow:hidden children). */
+  height: auto;
   display: flex;
   flex-direction: column;
   width: 100%;
