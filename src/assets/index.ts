@@ -1,7 +1,7 @@
 // Centralized asset imports
 
 // Icon components
-export { AboutIcon, AppsIcon, BooksIcon, ContactIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, MediumIcon, PdfIcon } from './icons';
+export { AboutIcon, AppsIcon, BooksIcon, ContactIcon, GithubIcon, GoogleScholarIcon, LinkedInIcon, MediumIcon, PdfIcon, ProjectsIcon } from './icons';
 
 // Core app assets
 export { default as AVATAR_IMAGE } from './avatar.webp';
@@ -24,3 +24,5 @@ export { default as RSTORIES_PREVIEW } from './rstories.png';
 export { default as PRACTICE_R_COVER } from './practice_r.jpeg';
 export { default as WIRKUNGSEVALUATION_COVER } from './wirkungsevaluation.jpg';
 
+// Project cover images
+export { default as CONFIGR_PREVIEW } from './configr_cli.png';

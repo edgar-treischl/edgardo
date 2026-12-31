@@ -8,15 +8,17 @@ import Contact from './src/pages/Contact';
 import PracticeRPage from './src/pages/PracticeRPage';
 import MediumPage from './src/pages/Medium';
 import { AppsPage } from './src/pages/AppsPage';
+import { ProjectsPage } from './src/pages/ProjectsPage';
 import { AppErrorPage } from './src/pages/AppErrorPage';
 import { appRegistry } from './src/platform/appRegistry';
+import { projectRegistry } from './src/platform/projectRegistry';
 import { ErrorBoundary } from './src/components/ErrorBoundary';
 import { LoadingOverlay } from './src/components/LoadingOverlay';
 import { NavBar } from './src/components/NavBar';
 
 const COMPACT_HYSTERESIS_PX = 24;
 
-type CurrentPage = 'home' | 'about' | 'contact' | 'apps' | 'books' | 'practice-r' | 'medium';
+type CurrentPage = 'home' | 'about' | 'contact' | 'apps' | 'projects' | 'books' | 'practice-r' | 'medium';
 
 const federatedApps = appRegistry.map(entry => ({
   entry,
@@ -48,6 +50,11 @@ export default function App() {
     }
     setAppError(null);
     setActiveApp(app);
+  };
+
+  const handleLoadProject = () => {
+    // Projects are loaded directly via iframe in ProjectsPage
+    // No additional action needed here
   };
 
   const handleAppError = (error: Error, app: (typeof federatedApps)[number]) => {
@@ -134,6 +141,9 @@ export default function App() {
         {currentPage === 'medium' && <MediumPage />}
         {currentPage === 'apps' && !activeApp && !appError && (
           <AppsPage apps={appRegistry} onLoadApp={handleLoadApp} />
+        )}
+        {currentPage === 'projects' && (
+          <ProjectsPage projects={projectRegistry} onLoadProject={handleLoadProject} />
         )}
         {appError && (
           <section className="shell__remotePanel">
