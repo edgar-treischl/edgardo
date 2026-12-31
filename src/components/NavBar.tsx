@@ -63,6 +63,26 @@ export const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
                   <span>About</span>
                 </button>
               </li>
+                            <li>
+                <button
+                  className={`shell__header-nav-tab ${currentPage === 'apps' ? 'shell__header-nav-tab--active' : ''}`}
+                  onClick={() => onNavigate('apps')}
+                  title="Apps"
+                >
+                  <AppsIcon className="shell__header-nav-icon" />
+                  <span>Apps</span>
+                </button>
+              </li>
+              <li>
+                <button
+                  className={`shell__header-nav-tab ${currentPage === 'books' ? 'shell__header-nav-tab--active' : ''}`}
+                  onClick={() => onNavigate('books')}
+                  title="Books"
+                >
+                  <BooksIcon className="shell__header-nav-icon" />
+                  <span>Books</span>
+                </button>
+              </li>
               <li>
                 <button
                   className={`shell__header-nav-tab ${currentPage === 'medium' ? 'shell__header-nav-tab--active' : ''}`}
@@ -81,26 +101,6 @@ export const NavBar = forwardRef<HTMLDivElement, NavBarProps>(
                 >
                   <ProjectsIcon className="shell__header-nav-icon" />
                   <span>Projects</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  className={`shell__header-nav-tab ${currentPage === 'apps' ? 'shell__header-nav-tab--active' : ''}`}
-                  onClick={() => onNavigate('apps')}
-                  title="Apps"
-                >
-                  <AppsIcon className="shell__header-nav-icon" />
-                  <span>Apps</span>
-                </button>
-              </li>
-              <li>
-                <button
-                  className={`shell__header-nav-tab ${currentPage === 'books' ? 'shell__header-nav-tab--active' : ''}`}
-                  onClick={() => onNavigate('books')}
-                  title="Books"
-                >
-                  <BooksIcon className="shell__header-nav-icon" />
-                  <span>Books</span>
                 </button>
               </li>
               <li>

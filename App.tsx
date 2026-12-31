@@ -52,10 +52,6 @@ export default function App() {
     setActiveApp(app);
   };
 
-  const handleLoadProject = () => {
-    // Projects are loaded directly via iframe in ProjectsPage
-    // No additional action needed here
-  };
 
   const handleAppError = (error: Error, app: (typeof federatedApps)[number]) => {
     setActiveApp(null);
@@ -143,7 +139,7 @@ export default function App() {
           <AppsPage apps={appRegistry} onLoadApp={handleLoadApp} />
         )}
         {currentPage === 'projects' && (
-          <ProjectsPage projects={projectRegistry} onLoadProject={handleLoadProject} />
+          <ProjectsPage projects={projectRegistry} />
         )}
         {appError && (
           <section className="shell__remotePanel">

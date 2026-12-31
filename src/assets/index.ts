@@ -26,3 +26,4 @@ export { default as WIRKUNGSEVALUATION_COVER } from './wirkungsevaluation.jpg';
 
 // Project cover images
 export { default as CONFIGR_PREVIEW } from './configr_cli.png';
+export { default as REPORTMASTER_PREVIEW } from './reportmaster.png';

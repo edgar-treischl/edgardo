@@ -147,6 +147,24 @@
   transform: translateX(6px);
 }
 
+.shell__appCardExternalIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0098d4;
+  opacity: 0;
+  transition: all 180ms ease;
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: 8px;
+  font-weight: 600;
+}
+
+.shell__appCard:hover .shell__appCardExternalIcon {
+  opacity: 1;
+  transform: translate(4px, -4px);
+}
+
 /* ============================================================================
    Responsive Design
    ============================================================================ */
